@@ -55,7 +55,7 @@ const WORKS_DATA = {
     `,
     video: 'https://www.youtube.com/embed/DrqGoRacBLk?si=2LH198TeZ3atntQr',
     performances: [],
-    issuuEmbed: '',
+    issuuEmbed: 'https://e.issuu.com/embed.html?d=time_stretch_2026_by_yuxuan_lin&u=cosine_soundscapes',
     storeId: ''
   },
 
