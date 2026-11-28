@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initWorkDetail();    // Individual work detail page (work.html)
   initContactForm();   // Contact form validation & submission
   initPerformancesAutoArchive(); // Moves past-dated Upcoming rows into Archive
+  initProjectModals(); // Project card pop-ups on the Projects page
   initYouTubeFacades(); // Click-to-load YouTube thumbnails on the Media page
   highlightActiveNav();// Bolds the nav link for the current page
 });
@@ -340,6 +341,112 @@ function initWorkDetail() {
   }
 }
 
+
+
+/* ─────────────────────────────────────────────────────
+   PROJECT MODALS  (projects.html only)
+   Clicking a project card opens a full-screen detail panel
+   populated from that card's data-* attributes:
+     data-title       → modal heading
+     data-kind        → tag line under the heading
+     data-description → main paragraph
+     data-demo        → URL to embed (audio, video, or iframe)
+     data-readme      → documentation text (markdown-ish)
+───────────────────────────────────────────────────── */
+function initProjectModals() {
+  const modal   = document.getElementById('project-modal');
+  if (!modal) return; // Not on the Projects page — exit early
+
+  const inner   = modal.querySelector('.modal-inner');  // The white box inside the overlay
+  const overlay = document.getElementById('modal-overlay'); // Dark semi-transparent backdrop
+
+  // ── Open modal when a card is clicked ──────────────────
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const data = card.dataset; // Shortcut to all data-* attributes
+
+      // Populate modal fields from the card's data attributes
+      inner.querySelector('.modal-tag').textContent  = data.kind        || '';
+      inner.querySelector('h2').textContent          = data.title       || '';
+      inner.querySelector('.modal-desc').textContent = data.description || '';
+
+      // ── Demo embed ──────────────────────────────────────
+      const demoBox = inner.querySelector('.demo');
+      if (data.demo) {
+        // Detect file type by extension and create the right HTML element:
+        if (/\.(mp3|wav|ogg)$/i.test(data.demo)) {
+          // Audio file → <audio> player
+          demoBox.innerHTML = `<audio controls src="${data.demo}"></audio>`;
+        } else if (/\.(mp4|webm)$/i.test(data.demo)) {
+          // Video file → <video> player
+          demoBox.innerHTML = `<video controls src="${data.demo}"></video>`;
+        } else {
+          // Anything else (YouTube, Vimeo, p5 sketch, etc.) → <iframe>
+          demoBox.innerHTML = `<iframe src="${data.demo}" frameborder="0" allowfullscreen></iframe>`;
+        }
+      } else {
+        // No demo URL provided
+        demoBox.textContent = '— Demo coming soon —';
+      }
+
+      // ── README text ─────────────────────────────────────
+      // formatReadme() converts basic markdown (## headings, `code`)
+      // to HTML that the CSS styles like a terminal window
+      inner.querySelector('.readme').innerHTML = formatReadme(data.readme || '');
+
+      // ── Show modal ──────────────────────────────────────
+      modal.classList.add('open');          // CSS makes the modal visible
+      overlay.classList.add('visible');     // CSS shows the dark backdrop
+      document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    });
+  });
+
+  // ── Close modal ─────────────────────────────────────────
+  const close = () => {
+    modal.classList.remove('open');
+    overlay.classList.remove('visible');
+    document.body.style.overflow = ''; // Restore background scrolling
+    inner.querySelector('.demo').innerHTML = ''; // Clear the embedded player
+    // (important: stops audio/video from continuing to play after close)
+  };
+
+  // Three ways to close: the X button, clicking the backdrop, pressing Escape
+  inner.querySelector('.modal-close').addEventListener('click', close);
+  overlay.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+}
+
+
+/* ─────────────────────────────────────────────────────
+   README FORMATTER
+   Converts the plain-text readme strings stored in
+   data-readme attributes into basic HTML.
+
+   Supported formatting:
+     ## Heading text   →  <h4>Heading text</h4>
+     `inline code`     →  <code>inline code</code>
+     Blank lines       →  skipped (no empty divs)
+     Anything else     →  wrapped in a <div>
+
+   This is intentionally minimal — not a full Markdown parser.
+───────────────────────────────────────────────────── */
+function formatReadme(src) {
+  return src
+    .split(/\n/)          // Split the string into individual lines
+    .map(line => {
+      const t = line.trim(); // Remove leading/trailing whitespace
+
+      // Line starts with "## " → treat as a heading
+      if (/^##\s/.test(t)) return `<h4>${t.replace(/^##\s/, '')}</h4>`;
+
+      // Empty line → output nothing
+      if (t === '') return '';
+
+      // Anything else → wrap in a div, converting `backtick spans` to <code>
+      return `<div>${t.replace(/`([^`]+)`/g, '<code>$1</code>')}</div>`;
+    })
+    .join('\n'); // Reassemble lines with newlines between them
+}
 
 
 /* ─────────────────────────────────────────────────────

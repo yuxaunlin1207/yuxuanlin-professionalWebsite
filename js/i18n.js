@@ -3,7 +3,7 @@ const TRANSLATIONS = {
     // Navigation
     'nav.works':        'Works',
     'nav.performances': 'Performances',
-    'nav.projects':     'Media',
+    'nav.projects':     'Projects',
     'nav.photos':       'Photos',
     'nav.bio':          'Bio',
     'nav.links':        'Links',
@@ -45,8 +45,8 @@ const TRANSLATIONS = {
     'performances.lead':    'Upcoming performances followed by an archive of past events. Programs and tickets are included where available.',
 
     // Projects
-    'projects.title':   'Media',
-    'projects.lead':    'A collection of performance recordings from across the catalogue.',
+    'projects.title':   'Projects',
+    'projects.lead':    'Long-form projects, software instruments, and ongoing experiments — somewhere between a composition and a piece of code. Click any tile to open a demo and read the documentation.',
 
     // Photos
     'photos.title':     'Photos',
@@ -123,7 +123,7 @@ const TRANSLATIONS = {
     // Navigation
     'nav.works':        '作品',
     'nav.performances': '演出',
-    'nav.projects':     '影音',
+    'nav.projects':     '项目',
     'nav.photos':       '照片',
     'nav.bio':          '简介',
     'nav.links':        '链接',
@@ -165,8 +165,8 @@ const TRANSLATIONS = {
     'performances.lead':    '即将到来的音乐会、首演与装置展览，以及历史演出存档。如有节目单与购票链接将一并附上。',
 
     // Projects
-    'projects.title':   '影音',
-    'projects.lead':    '来自作品目录的演出录像合集。',
+    'projects.title':   '项目',
+    'projects.lead':    '长期项目、软件乐器与持续进行中的实验——介于作品与代码之间。点击任意卡片查看演示与文档。',
 
     // Photos
     'photos.title':     '照片',

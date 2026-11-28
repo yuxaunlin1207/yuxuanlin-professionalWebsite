@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Media — Yuxuan Lin</title>
+  <title>Projects — Yuxuan Lin</title>
   <link rel="icon" type="image/svg+xml" href="images/logo.svg" />
   <!-- SEO / SOCIAL SHARING — uses the real domain (yuxuanlin.com,
        purchased on Namecheap). This block mirrors the one on
@@ -12,14 +12,14 @@
   <link rel="canonical" href="https://yuxuanlin.com/projects.html" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Media — Yuxuan Lin" />
-  <meta property="og:description" content="Video recordings and documentation of works by composer Yuxuan Lin." />
+  <meta property="og:title" content="Projects — Yuxuan Lin" />
+  <meta property="og:description" content="Selected projects by composer Yuxuan Lin, with recordings and documentation." />
   <meta property="og:url" content="https://yuxuanlin.com/projects.html" />
   <meta property="og:image" content="https://yuxuanlin.com/images/YuxuanLinHeadshot%20copy.JPG" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Media — Yuxuan Lin" />
-  <meta name="twitter:description" content="Video recordings and documentation of works by composer Yuxuan Lin." />
+  <meta name="twitter:title" content="Projects — Yuxuan Lin" />
+  <meta name="twitter:description" content="Selected projects by composer Yuxuan Lin, with recordings and documentation." />
   <meta name="twitter:image" content="https://yuxuanlin.com/images/YuxuanLinHeadshot%20copy.JPG" />
 
   <link rel="stylesheet" href="css/styles.css" />
@@ -40,7 +40,7 @@
     <nav class="primary" aria-label="Primary">
       <a href="works.html" data-i18n="nav.works">Works</a>
       <a href="performances.html" data-i18n="nav.performances">Performances</a>
-      <a href="projects.html" data-i18n="nav.projects">Media</a>
+      <a href="projects.html" data-i18n="nav.projects">Projects</a>
       <a href="photos.html" data-i18n="nav.photos">Photos</a>
       <a href="bio.html" data-i18n="nav.bio">Bio</a>
       <a href="links.html" data-i18n="nav.links">Links</a>
@@ -56,95 +56,248 @@
 
 <main>
 
+  <!-- Background portrait decoration -->
+  <img class="projects-bg-portrait" src="images/portrait-trace.svg" alt="" aria-hidden="true">
+
   <!-- PAGE INTRO — two-column header -->
-  <section class="wrap page-intro">
+  <section class="wrap page-intro" style="position:relative; z-index:1;">
     <div>
-      <h1 class="display" style="font-size:clamp(2.4rem,7vw,5rem);" data-i18n="projects.title">Media</h1>
+      <h1 class="display" style="font-size:clamp(2.4rem,7vw,5rem);" data-i18n="projects.title">Projects</h1>
     </div>
     <p class="lead" data-i18n="projects.lead">
-      A collection of performance recordings and video documentation from across the catalogue.
+      Long-form projects, software instruments, and ongoing experiments —
+      somewhere between a composition and a piece of code. Click any tile
+      to open a demo and read the documentation.
     </p>
   </section>
 
 
   <!-- ════════════════════════════════════════════════════════
-       RECORDINGS
-       A responsive grid of embedded videos, two per row on wide
-       screens, one per row (stacked) below 780px.
+       PROJECT GRID
+       A 12-column CSS Grid. Cards span either 6 columns (half-
+       width) or 12 columns (full-width). Every 3rd card auto-
+       matically goes full-width (CSS nth-child rule in styles.css).
 
-       HOW TO ADD A VIDEO
-       Copy any <div class="media-video"> block and paste it
-       above the "ADD NEW VIDEOS" comment. Replace the iframe src
-       with a YouTube embed URL (https://www.youtube.com/embed/ID),
-       not the youtu.be watch link.
+       HOW TO ADD A NEW PROJECT CARD
+       Copy any <article class="project-card"> block, paste it
+       above the "ADD NEW PROJECT CARDS" comment, and update the
+       following data-* attributes on the <article> tag:
+
+       data-title       The project title shown in the modal heading.
+       data-kind        Tag line below the heading (e.g. "Code · Library · 2024")
+       data-description A paragraph of text shown in the modal.
+       data-demo        URL for the demo area. Auto-detected:
+                          *.mp3 / *.wav / *.ogg  → audio player
+                          *.mp4 / *.webm          → video player
+                          anything else           → iframe embed
+                        For YouTube, use the embed URL
+                        (https://www.youtube.com/embed/ID), not youtu.be.
+                        Leave empty ("") to show "Demo coming soon".
+       data-readme      Documentation text shown in the dark terminal panel.
+                        Supports ## Headings and `inline code`.
+                        Use actual newlines (press Enter in the HTML).
+
+       Also update the visible card content:
+         .project-tag  — category label (shown on the card tile)
+         <h3>          — project title on the tile
+         <p>           — one-line description on the tile
+         .project-meta — small tags (category, duration, etc.)
+
+       MUSIC vs CODE projects:
+         class="project-card"      → accent dot tag (music/installation)
+         class="project-card code" → dark dot tag (software/code tools)
        ════════════════════════════════════════════════════════ -->
-  <section class="wrap" style="padding-top: 2rem; padding-bottom: 3rem;">
-    <h2 class="section">Recordings</h2>
-    <div class="media-grid">
+  <section class="wrap projects-section">
+    <div class="project-grid">
 
-      <div class="media-video yt-facade" data-yt-id="xgxDzwW7wO0">
-        <img class="yt-thumb" src="https://i.ytimg.com/vi/xgxDzwW7wO0/sddefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'" />
-        <button class="yt-play" type="button" aria-label="Play video"></button>
-      </div>
+      <!-- ─── PROJECT 1: Laminations ─────────────────────── -->
+      <article class="project-card"
+        data-title="Laminations"
+        data-kind="Electronic · Interactive Sound and Video · 2026"
+        data-description="In everyday vision, our perception of depth depends on subtle, continuous negotiations between both eyes: a choreography of binocular cues, convergence, and parallax. When this negotiation is disrupted by a condition called “strabismus”, which often leads to stereo-blindness, the perception of three-dimensional space collapses into a singular plane. The world flattens, and spatial relationships must be reconstructed through alternative sensory strategies such as touch, movement, temporal changes, and sound. This piece, titled Laminations, translates this perceptual rupture into an audiovisual environment. Drawing inspiration from the parallax effect — a visual technique in which layered images move at differing velocities to simulate spatial depth — the work constructs an illusory three-dimensional space from two-dimensional visual strata, treating spatiality as something continuously assembled in real time. At center stage, the conductor functions as both a musical interpreter and a spatial mediator, shaping sonic “objects” through timbre, dynamics, spatial diffusion, and playback speed, with these gestures directly coupled to live visual transformations. Rather than recreating the clinical experience, this work invites audiences into a perceptual space where depth is no longer passively received, but actively constructed through embodied interactions."
+        data-demo="https://www.youtube.com/embed/xgxDzwW7wO0"
+        data-readme="## Forces
+Interactive sound and video, with conductor
 
-      <div class="media-video yt-facade" data-yt-id="OryGUv3RKWY">
-        <img class="yt-thumb" src="https://i.ytimg.com/vi/OryGUv3RKWY/sddefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'" />
-        <button class="yt-play" type="button" aria-label="Play video"></button>
-      </div>
+## Duration
+7′
 
-      <div class="media-video yt-facade" data-yt-id="CKgcgih0Rb8">
-        <img class="yt-thumb" src="https://i.ytimg.com/vi/CKgcgih0Rb8/sddefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'" />
-        <button class="yt-play" type="button" aria-label="Play video"></button>
-      </div>
+## Premiere
+March 2026 · Rosemary and Meredith Willson Theater, The Juilliard School, New York, NY
 
-      <div class="media-video yt-facade" data-yt-id="SmUhudlTxi0">
-        <img class="yt-thumb" src="https://i.ytimg.com/vi/SmUhudlTxi0/sddefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'" />
-        <button class="yt-play" type="button" aria-label="Play video"></button>
-      </div>
+## Recording
+Laminations">
+        <div class="project-tag">Electronic · Interactive Sound and Video</div>
+        <h3>Laminations</h3>
+        <p>An audiovisual environment that builds an illusion of depth from layered two-dimensional images, inspired by the experience of stereo-blindness.</p>
+        <div class="project-meta">
+          <span>Electronic</span><span>Audiovisual</span><span>7′</span><span>2026</span>
+        </div>
+        <div class="project-arrow">↗</div>
+      </article>
 
-      <div class="media-video yt-facade" data-yt-id="DrqGoRacBLk">
-        <img class="yt-thumb" src="https://i.ytimg.com/vi/DrqGoRacBLk/sddefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'" />
-        <button class="yt-play" type="button" aria-label="Play video"></button>
-      </div>
 
-      <div class="media-video yt-facade" data-yt-id="5h5Kg1aU8hU">
-        <img class="yt-thumb" src="https://i.ytimg.com/vi/5h5Kg1aU8hU/sddefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'" />
-        <button class="yt-play" type="button" aria-label="Play video"></button>
-      </div>
+      <!-- ─── PROJECT 2: Echoes in Orbits ────────────────── -->
+      <article class="project-card"
+        data-title="Echoes in Orbits"
+        data-kind="Interdisciplinary · 3 Actors, 2 Musicians, and 1 Dancer · 2026"
+        data-description="This project, titled Echoes in Orbits, reimagines Samuel Beckett’s Waiting for Godot by asking: What if Godot has been watching all along? Rather than focusing solely on Estragon and Vladimir’s endless waiting, I explore cycles of hope, faith, and despair through Godot’s imagined perspective. To realize this version, I intend to have two live musicians (one cellist and one pianist), a motion-sensing dancer, and three unscripted actors co-create a shifting world of sound, movement, and text, exploring what it means to wait, to listen, and to be seen."
+        data-demo="https://www.youtube.com/embed/OryGUv3RKWY"
+        data-readme="## Forces
+3 actors, 2 musicians (cello, piano), and 1 motion-sensing dancer
 
-      <div class="media-video yt-facade" data-yt-id="6BrpCSTrII8">
-        <img class="yt-thumb" src="https://i.ytimg.com/vi/6BrpCSTrII8/sddefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'" />
-        <button class="yt-play" type="button" aria-label="Play video"></button>
-      </div>
+## Duration
+18′
 
-      <div class="media-video yt-facade" data-yt-id="sG9Esxi3Yns">
-        <img class="yt-thumb" src="https://i.ytimg.com/vi/sG9Esxi3Yns/sddefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'" />
-        <button class="yt-play" type="button" aria-label="Play video"></button>
-      </div>
+## Premiere
+January 2026 · Kaatsbaan Cultural Park, Tivoli, NY
 
-      <div class="media-video yt-facade" data-yt-id="zyoGwkIECEQ">
-        <img class="yt-thumb" src="https://i.ytimg.com/vi/zyoGwkIECEQ/sddefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'" />
-        <button class="yt-play" type="button" aria-label="Play video"></button>
-      </div>
+## Recording
+2026 Risk Lab Archival Video: Echoes in Orbits by Yuxuan Lin">
+        <div class="project-tag">Interdisciplinary · Theater + Music + Dance</div>
+        <h3>Echoes in Orbits</h3>
+        <p>A reimagining of Beckett’s Waiting for Godot from Godot’s perspective, co-created by musicians, a motion-sensing dancer, and unscripted actors.</p>
+        <div class="project-meta">
+          <span>Interdisciplinary</span><span>Motion Sensing</span><span>18′</span><span>2026</span>
+        </div>
+        <div class="project-arrow">↗</div>
+      </article>
 
-      <div class="media-video yt-facade" data-yt-id="nBM3MHwFcI4">
-        <img class="yt-thumb" src="https://i.ytimg.com/vi/nBM3MHwFcI4/sddefault.jpg" alt="" loading="lazy" onerror="this.style.display='none'" />
-        <button class="yt-play" type="button" aria-label="Play video"></button>
-      </div>
 
-      <!-- ══ ADD NEW VIDEOS ABOVE THIS LINE ══ -->
+      <!-- ─── PROJECT 3: Cyborg (3rd card → full-width) ─── -->
+      <article class="project-card"
+        data-title="Cyborg"
+        data-kind="Small Ensemble · Clarinet, Violin, and Piano · 2024"
+        data-description="Commissioned by The Juilliard School."
+        data-demo="https://www.youtube.com/embed/SmUhudlTxi0"
+        data-readme="## Forces
+Clarinet, violin, and piano
 
-    </div><!-- end .media-grid -->
-  </section>
+## Duration
+9′30″
 
-  <section class="wrap" style="padding-bottom: 4rem; text-align:right;">
-    <a href="https://youtube.com/@yuxuanlin1207?si=c30oXYw6QvJCT95H" target="_blank" rel="noopener" class="subtle"
-       style="border-bottom:1px solid var(--ink); padding-bottom:0.2rem;">
-      See more on YouTube →
-    </a>
+## Premiere
+March 2025 · Alice Tully Hall, New York, NY
+
+## Commission
+The Juilliard School
+
+## Recording
+Cyborg">
+        <div class="project-tag">Small Ensemble · Trio</div>
+        <h3>Cyborg</h3>
+        <p>A trio for clarinet, violin, and piano, commissioned by The Juilliard School and premiered at Alice Tully Hall.</p>
+        <div class="project-meta">
+          <span>Clarinet</span><span>Violin</span><span>Piano</span><span>9′30″</span><span>2024</span>
+        </div>
+        <div class="project-arrow">↗</div>
+      </article>
+
+
+      <!-- ─── PROJECT 4: Time Stretch ────────────────────── -->
+      <article class="project-card"
+        data-title="Time Stretch"
+        data-kind="Small Ensemble · Unpitched Percussion Trio · 2026"
+        data-description="Time Stretch is a work in 2 movements written for unpitched percussion inspired by the algorithmic processes of generative art. While the first movement, One Notch at a Time, follows an aural composition process with materials produced beat by beat relying on ears, the remaining movement of the work takes the level of operation up by one step, focusing on manipulating musical motifs at a structural, procedural, and process-based level. In other words, whereas the first movement centers on traditional composition techniques based on musical materials themselves, such as inversion, mirror, augmentation, etc., the remaining movement of the work has its materials organized and developed following customized algorithms directed by a script of Python code. It is then orchestrated as a final product by ear. I treat this piece as an experiment in embedding computational algorithmic thinking as a tool for musical motivic development, and aim to seek the essence of organized sounds through algorithms guided by ears, while asking whether and how coded procedures can meaningfully assist human musicians in shaping their musical ideas."
+        data-demo="https://www.youtube.com/embed/qZu3OhyOkRo"
+        data-readme="## Forces
+Unpitched percussion trio
+
+## Duration
+12′
+
+## Premiere
+June 2026 · Salisbury Congregational Church, Salisbury, VT
+
+## Process
+Movement I, One Notch at a Time, is composed by ear. Movement II develops its motifs with customized algorithms written in `Python`, then is orchestrated by ear.
+
+## Recording
+YUXUAN LIN: Time Stretch, for unpitched percussion trio (2026)">
+        <div class="project-tag">Small Ensemble · Percussion Trio</div>
+        <h3>Time Stretch</h3>
+        <p>Two movements for unpitched percussion, inspired by generative art, with motifs developed by custom Python algorithms and shaped by ear.</p>
+        <div class="project-meta">
+          <span>Percussion</span><span>Algorithmic</span><span>Python</span><span>12′</span><span>2026</span>
+        </div>
+        <div class="project-arrow">↗</div>
+      </article>
+
+
+      <!-- ─── PROJECT 5: Echoes of The Streets ───────────── -->
+      <article class="project-card"
+        data-title="Echoes of The Streets"
+        data-kind="Electronic · Cello Solo and Electronics · 2024"
+        data-description="A work for solo cello and electronics. Work in progress."
+        data-demo="https://www.youtube.com/embed/sG9Esxi3Yns"
+        data-readme="## Forces
+Cello solo and electronics
+
+## Premiere
+March 2024 · Rosemary and Meredith Willson Theater, The Juilliard School, New York, NY
+
+## Status
+Work in progress
+
+## Recording
+YUXUAN LIN: Echoes of the Streets (Part 1) Live">
+        <div class="project-tag">Electronic · Cello + Electronics</div>
+        <h3>Echoes of The Streets</h3>
+        <p>A work in progress for solo cello and electronics. Part 1 was performed live at The Juilliard School.</p>
+        <div class="project-meta">
+          <span>Cello</span><span>Electronics</span><span>Work in Progress</span><span>2024</span>
+        </div>
+        <div class="project-arrow">↗</div>
+      </article>
+
+      <!-- ══ ADD NEW PROJECT CARDS ABOVE THIS LINE ══
+           Copy a complete <article class="project-card"> block,
+           paste it here, and update the data-* attributes and
+           the visible card content. See the guide at the top of
+           this section for a full attribute reference. -->
+
+    </div><!-- end .project-grid -->
   </section>
 
 </main>
+
+
+<!-- ══════════════════════════════════════════════════════════
+     PROJECT MODAL
+     A full-screen panel that opens when a project card is clicked.
+     JavaScript (initProjectModals in js/main.js) populates its content
+     from the clicked card's data-* attributes.
+
+     STRUCTURE:
+       .modal-close  — "Close ×" button
+       .modal-tag    — filled by JavaScript from data-kind
+       <h2>          — filled by JavaScript from data-title
+       .modal-desc   — filled by JavaScript from data-description
+       .demo         — filled by JavaScript from data-demo
+       .readme       — filled by JavaScript from data-readme
+     ══════════════════════════════════════════════════════════ -->
+<div id="project-modal" class="modal" role="dialog" aria-modal="true">
+  <div class="modal-inner">
+
+    <!-- Close button — top-right corner -->
+    <button class="modal-close" aria-label="Close">Close ×</button>
+
+    <!-- These elements are empty; JavaScript fills them when a card is clicked -->
+    <div class="modal-tag"></div>
+    <h2></h2>
+    <p class="modal-desc" style="font-size:1.15rem; line-height:1.6; color:var(--ink-soft);"></p>
+
+    <!-- Demo embed area -->
+    <div class="demo">— Demo coming soon —</div>
+
+    <!-- README / documentation panel (dark terminal style) -->
+    <div class="readme"></div>
+
+  </div>
+</div>
+
+<!-- Dark overlay behind the modal. Clicking it closes the modal. -->
+<div id="modal-overlay" class="overlay"></div>
 
 
 <!-- SITE FOOTER — identical on every page -->

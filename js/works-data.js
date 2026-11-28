@@ -42,15 +42,15 @@ const WORKS_DATA = {
     category: 'Small Ensemble',
     programNote: `
       <p>Time Stretch is a work in 2 movements written for unpitched percussion inspired by the algorithmic processes of
-      generative art. While the first movement, One Notch at a Time, follows an aurual composition process with
+      generative art. While the first movement, One Notch at a Time, follows an aural composition process with
       materials produced beat by beat relying on ears, the remaining movement of the work takes the level of operation
-      up by one step, focusing on manipulating musical motifs at a structrual, procedural, and process-based level. In
-      other words, whereas the first movement centers on traditional composition techniques base on musical materials
+      up by one step, focusing on manipulating musical motifs at a structural, procedural, and process-based level. In
+      other words, whereas the first movement centers on traditional composition techniques based on musical materials
       themselves, such as inversion, mirror, augmentation, etc., the remaining movement of the work has its materials
       organized and developed following customized algorithms directed by a script of Python code. It is then
       orchestrated as a final product by ear. I treat this piece as an experiment in embedding computational algorithmic
       thinking as a tool for musical motivic development, and aim to seek the essence of organized sounds through
-      algorithms guided by ears, while asking whether and how can coded procedures meaningfully assist human
+      algorithms guided by ears, while asking whether and how coded procedures can meaningfully assist human
       musicians in shaping their musical ideas.</p>
     `,
     video: 'https://www.youtube.com/embed/DrqGoRacBLk?si=2LH198TeZ3atntQr',
