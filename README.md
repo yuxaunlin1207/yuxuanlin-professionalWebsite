@@ -24,6 +24,7 @@ yuxuan-lin-site/
 │   ├── i18n.js           ← EN / ZH translations
 │   └── works-data.js     ← content for each work detail page
 ├── images/             ← photos, logo SVGs (favicon), other images
+├── files/              ← downloadable PDFs linked from the site (e.g. project documentation)
 ├── docs/                 ← notes, reference docs, score list (not linked from site)
 └── archive/              ← old/removed pages kept for reference
 ```

@@ -86,6 +86,7 @@
        data-title       The project title shown in the modal heading.
        data-kind        Tag line below the heading (e.g. "Code · Library · 2024")
        data-description A paragraph of text shown in the modal.
+                        Leave empty ("") to start the modal with the video.
        data-demo        URL for the demo area. Auto-detected:
                           *.mp3 / *.wav / *.ogg  → audio player
                           *.mp4 / *.webm          → video player
@@ -98,6 +99,9 @@
                         (starts with https://e.issuu.com/embed.html?d=...),
                         not the whole <div><iframe> snippet.
                         Leave empty ("") to hide the score section.
+       data-doc         Optional link (e.g. a PDF in files/) shown as a
+                        "Project Documentation" button at the bottom of the
+                        modal. Leave empty ("") to hide the button.
        data-readme      Documentation text shown in the dark terminal panel.
                         Supports ## Headings and `inline code`.
                         Use actual newlines (press Enter in the HTML).
@@ -122,6 +126,7 @@
         data-description="In everyday vision, our perception of depth depends on subtle, continuous negotiations between both eyes: a choreography of binocular cues, convergence, and parallax. When this negotiation is disrupted by a condition called “strabismus”, which often leads to stereo-blindness, the perception of three-dimensional space collapses into a singular plane. The world flattens, and spatial relationships must be reconstructed through alternative sensory strategies such as touch, movement, temporal changes, and sound. This piece, titled Laminations, translates this perceptual rupture into an audiovisual environment. Drawing inspiration from the parallax effect — a visual technique in which layered images move at differing velocities to simulate spatial depth — the work constructs an illusory three-dimensional space from two-dimensional visual strata, treating spatiality as something continuously assembled in real time. At center stage, the conductor functions as both a musical interpreter and a spatial mediator, shaping sonic “objects” through timbre, dynamics, spatial diffusion, and playback speed, with these gestures directly coupled to live visual transformations. Rather than recreating the clinical experience, this work invites audiences into a perceptual space where depth is no longer passively received, but actively constructed through embodied interactions."
         data-demo="https://www.youtube.com/embed/xgxDzwW7wO0"
         data-issuu=""
+        data-doc=""
         data-readme="## Forces
 Interactive sound and video, with conductor
 
@@ -147,6 +152,7 @@ March 2026 · Rosemary and Meredith Willson Theater, The Juilliard School, New Y
         data-description="This project, titled Echoes in Orbits, reimagines Samuel Beckett’s Waiting for Godot by asking: What if Godot has been watching all along? Rather than focusing solely on Estragon and Vladimir’s endless waiting, I explore cycles of hope, faith, and despair through Godot’s imagined perspective. To realize this version, I intend to have two live musicians (one cellist and one pianist), a motion-sensing dancer, and three unscripted actors co-create a shifting world of sound, movement, and text, exploring what it means to wait, to listen, and to be seen."
         data-demo="https://www.youtube.com/embed/OryGUv3RKWY"
         data-issuu=""
+        data-doc=""
         data-readme="## Forces
 3 actors, 2 musicians (cello, piano), and 1 motion-sensing dancer
 
@@ -172,6 +178,7 @@ January 2026 · Kaatsbaan Cultural Park, Tivoli, NY">
         data-description="Commissioned by The Juilliard School."
         data-demo="https://www.youtube.com/embed/SmUhudlTxi0"
         data-issuu="https://e.issuu.com/embed.html?d=yuxuanlin_cyborg_full_score&u=cosine_soundscapes"
+        data-doc=""
         data-readme="## Forces
 Clarinet, violin, and piano
 
@@ -197,9 +204,10 @@ The Juilliard School">
       <article class="project-card"
         data-title="Time Stretch"
         data-kind="Small Ensemble · Unpitched Percussion Trio · 2026"
-        data-description="Time Stretch is a work in 2 movements written for unpitched percussion inspired by the algorithmic processes of generative art. While the first movement, One Notch at a Time, follows an aural composition process with materials produced beat by beat relying on ears, the remaining movement of the work takes the level of operation up by one step, focusing on manipulating musical motifs at a structural, procedural, and process-based level. In other words, whereas the first movement centers on traditional composition techniques based on musical materials themselves, such as inversion, mirror, augmentation, etc., the remaining movement of the work has its materials organized and developed following customized algorithms directed by a script of Python code. It is then orchestrated as a final product by ear. I treat this piece as an experiment in embedding computational algorithmic thinking as a tool for musical motivic development, and aim to seek the essence of organized sounds through algorithms guided by ears, while asking whether and how coded procedures can meaningfully assist human musicians in shaping their musical ideas."
+        data-description=""
         data-demo="https://www.youtube.com/embed/qZu3OhyOkRo"
         data-issuu="https://e.issuu.com/embed.html?d=time_stretch_2026_by_yuxuan_lin&u=cosine_soundscapes"
+        data-doc="files/time-stretch-documentation.pdf"
         data-readme="## Forces
 Unpitched percussion trio
 
@@ -228,6 +236,7 @@ Movement I, One Notch at a Time, is composed by ear. Movement II develops its mo
         data-description="A work for solo cello and electronics. Work in progress."
         data-demo="https://www.youtube.com/embed/sG9Esxi3Yns"
         data-issuu=""
+        data-doc=""
         data-readme="## Forces
 Cello solo and electronics
 
@@ -271,6 +280,7 @@ Work in progress">
        .demo         — filled by JavaScript from data-demo
        .modal-score  — filled by JavaScript from data-issuu
        .readme       — filled by JavaScript from data-readme
+       .modal-doc    — link filled by JavaScript from data-doc
      ══════════════════════════════════════════════════════════ -->
 <div id="project-modal" class="modal" role="dialog" aria-modal="true">
   <div class="modal-inner">
@@ -295,6 +305,12 @@ Work in progress">
 
     <!-- README / documentation panel (dark terminal style) -->
     <div class="readme"></div>
+
+    <!-- Project documentation link — filled by JavaScript from data-doc.
+         Hidden when the card has no data-doc. Opens in a new tab. -->
+    <div class="modal-doc" style="display:none;">
+      <a class="btn ghost" href="#" target="_blank" rel="noopener"><span data-i18n="projects.doc">Project Documentation</span> <span class="arrow">→</span></a>
+    </div>
 
   </div>
 </div>

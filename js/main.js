@@ -368,7 +368,9 @@ function initProjectModals() {
       // Populate modal fields from the card's data attributes
       inner.querySelector('.modal-tag').textContent  = data.kind        || '';
       inner.querySelector('h2').textContent          = data.title       || '';
-      inner.querySelector('.modal-desc').textContent = data.description || '';
+      const descEl = inner.querySelector('.modal-desc');
+      descEl.textContent   = data.description || '';
+      descEl.style.display = data.description ? '' : 'none'; // No note → modal starts with the video
 
       // ── Demo embed ──────────────────────────────────────
       const demoBox = inner.querySelector('.demo');
@@ -410,6 +412,17 @@ function initProjectModals() {
       // formatReadme() converts basic markdown (## headings, `code`)
       // to HTML that the CSS styles like a terminal window
       inner.querySelector('.readme').innerHTML = formatReadme(data.readme || '');
+
+      // ── Project documentation link ──────────────────────
+      const docBox = inner.querySelector('.modal-doc');
+      if (docBox) {
+        if (data.doc) {
+          docBox.querySelector('a').href = data.doc;
+          docBox.style.display = '';
+        } else {
+          docBox.style.display = 'none';
+        }
+      }
 
       // ── Show modal ──────────────────────────────────────
       modal.classList.add('open');          // CSS makes the modal visible
