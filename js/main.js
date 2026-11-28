@@ -389,6 +389,23 @@ function initProjectModals() {
         demoBox.textContent = '— Demo coming soon —';
       }
 
+      // ── Score preview (Issuu) ───────────────────────────
+      // Same embed as the work detail pages (initWorkDetail).
+      // Hidden entirely when the card has no data-issuu URL.
+      const scoreBox  = inner.querySelector('.modal-score');
+      const issuuWrap = inner.querySelector('.modal-issuu');
+      if (scoreBox && issuuWrap) {
+        if (data.issuu) {
+          issuuWrap.innerHTML = `<iframe src="${data.issuu}" allowfullscreen
+            sandbox="allow-top-navigation allow-top-navigation-by-user-activation allow-downloads allow-scripts allow-same-origin allow-popups allow-modals allow-popups-to-escape-sandbox allow-forms"
+            loading="lazy"></iframe>`;
+          scoreBox.style.display = '';
+        } else {
+          issuuWrap.innerHTML = '';
+          scoreBox.style.display = 'none';
+        }
+      }
+
       // ── README text ─────────────────────────────────────
       // formatReadme() converts basic markdown (## headings, `code`)
       // to HTML that the CSS styles like a terminal window
@@ -407,6 +424,8 @@ function initProjectModals() {
     overlay.classList.remove('visible');
     document.body.style.overflow = ''; // Restore background scrolling
     inner.querySelector('.demo').innerHTML = ''; // Clear the embedded player
+    const issuuWrap = inner.querySelector('.modal-issuu');
+    if (issuuWrap) issuuWrap.innerHTML = ''; // Clear the score embed too
     // (important: stops audio/video from continuing to play after close)
   };
 
