@@ -203,7 +203,7 @@ const WORKS_DATA = {
     `,
     video: 'https://www.youtube.com/embed/SmUhudlTxi0?si=bdI6bxpmpovm9SDD',
     performances: [],
-    issuuEmbed: '',
+    issuuEmbed: 'https://e.issuu.com/embed.html?d=yuxuanlin_cyborg_full_score&u=cosine_soundscapes',
     storeId: 'cyborg'
   },
 
