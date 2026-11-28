@@ -3,20 +3,29 @@
 A small, static, hand-coded website for Yuxuan Lin: composer, sound artist,
 and creative technologist. Designed as a *framework* — every section is
 editable with no build step, no CMS, no dependencies. Just HTML, CSS, and a
-single JavaScript file.
+few JavaScript files.
 
 ```
 yuxuan-lin-site/
-├── index.html          ← landing
-├── works.html          ← catalogue of compositions
-├── performances.html   ← upcoming + archive
-├── bio.html            ← short / medium / long versions
-├── store.html          ← self-published scores + cart
-├── projects.html       ← music + code projects (with demo & README modals)
-├── contact.html        ← contact form
-├── styles.css          ← all visual design lives here
-├── main.js             ← all behavior lives here
-└── assets/             ← put images, audio, PDFs here
+├── index.html            ← landing
+├── works.html            ← catalogue of compositions
+├── work.html             ← single-work detail page (?id=…)
+├── performances.html     ← upcoming + archive
+├── projects.html         ← media / project videos
+├── photos.html           ← photo gallery
+├── bio.html              ← biography
+├── links.html            ← links page
+├── contact.html          ← contact form
+├── CNAME, robots.txt, sitemap.xml   ← hosting / SEO (must stay at root)
+├── css/
+│   └── styles.css        ← all visual design lives here
+├── js/
+│   ├── main.js           ← all behavior lives here
+│   ├── i18n.js           ← EN / ZH translations
+│   └── works-data.js     ← content for each work detail page
+├── images/             ← photos, logo SVGs (favicon), other images
+├── docs/                 ← notes, reference docs, score list (not linked from site)
+└── archive/              ← old/removed pages kept for reference
 ```
 
 ## Quick start
@@ -118,7 +127,7 @@ The form currently logs submissions to the browser console. Three easy options:
    ```html
    <form class="contact-form" action="https://formspree.io/f/YOUR_ID" method="POST">
    ```
-3. In `main.js`, find `initContactForm` and remove the `e.preventDefault()`
+3. In `js/main.js`, find `initContactForm` and remove the `e.preventDefault()`
    line so the form submits normally. Or keep the JS handler and `fetch()`
    to the endpoint for inline status messages.
 
@@ -145,7 +154,7 @@ shows an alert. Three options to make it real:
    ```html
    <article class="score-card" data-id="..." data-stripe-price="price_xxx" ...>
    ```
-3. In `main.js`, in the checkout handler, build a Checkout Session via
+3. In `js/main.js`, in the checkout handler, build a Checkout Session via
    Stripe's client-side redirect:
    ```js
    const stripe = Stripe('pk_live_...');
@@ -200,7 +209,7 @@ After deploying to Netlify (or similar):
 
 The design is built around a single editorial idea — a printed archive
 on warm paper, with a faint waveform underneath. Colors and typography
-are centralized as CSS variables at the top of `styles.css`:
+are centralized as CSS variables at the top of `css/styles.css`:
 
 ```css
 --paper: #ece6d8;
@@ -231,5 +240,5 @@ The site code is yours. Audio, scores, and texts remain © Yuxuan Lin.
 
 ---
 
-Questions about the framework: see comments in `main.js` and `styles.css`.
+Questions about the framework: see comments in `js/main.js` and `css/styles.css`.
 Both are written to be read.

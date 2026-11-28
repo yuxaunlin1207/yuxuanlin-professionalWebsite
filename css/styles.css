@@ -1190,7 +1190,7 @@ form.contact-form { display: flex; flex-direction: column; gap: 1.3rem; }
    HOW TO ADD A PHOTO:
    Find the matching HTML comment that says "ADD PHOTO HERE",
    then add this line inside the .portrait-frame element:
-     <img src="assets/your-photo.jpg" alt="Yuxuan Lin" />
+     <img src="images/your-photo.jpg" alt="Yuxuan Lin" />
 
    The frame shows a striped placeholder until a real image is added.
    object-fit: cover means the image fills the frame perfectly —

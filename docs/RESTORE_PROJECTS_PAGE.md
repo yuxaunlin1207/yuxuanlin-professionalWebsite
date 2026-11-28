@@ -16,18 +16,18 @@ real was lost, but the restore steps below are exact regardless.
 | File | What happened |
 |---|---|
 | `projects.html` | Rewritten from a project-card grid + modal into a video grid. Old version saved as `projects.html.original-backup.html` (exact copy, made before any edits). |
-| `styles.css` | Removed the `.overlay`, `.project-grid`/`.project-card`/`.project-tag`/`.project-meta`/`.project-arrow`, and `.modal`/`.modal-inner`/`.modal-close` (+ children) rules — full CSS text preserved below. Added new `.media-grid`/`.media-video` rules for the video grid. |
-| `main.js` | Removed `initProjectModals()` and `formatReadme()` (the second was only ever called by the first) and the `initProjectModals();` line in the `DOMContentLoaded` listener — full JS text preserved below. |
-| `i18n.js` | Changed `nav.projects`, `projects.title`, `projects.lead` values (EN + ZH) — old values preserved below. Key *names* were left as-is (`projects.*`, not renamed to `media.*`) to keep the diff small; this is a cosmetic mismatch only, doesn't affect anything. |
+| `css/styles.css` | Removed the `.overlay`, `.project-grid`/`.project-card`/`.project-tag`/`.project-meta`/`.project-arrow`, and `.modal`/`.modal-inner`/`.modal-close` (+ children) rules — full CSS text preserved below. Added new `.media-grid`/`.media-video` rules for the video grid. |
+| `js/main.js` | Removed `initProjectModals()` and `formatReadme()` (the second was only ever called by the first) and the `initProjectModals();` line in the `DOMContentLoaded` listener — full JS text preserved below. |
+| `js/i18n.js` | Changed `nav.projects`, `projects.title`, `projects.lead` values (EN + ZH) — old values preserved below. Key *names* were left as-is (`projects.*`, not renamed to `media.*`) to keep the diff small; this is a cosmetic mismatch only, doesn't affect anything. |
 
 ## How to fully restore the old page
 
 1. **HTML**: `cp projects.html.original-backup.html projects.html` (overwrites the Media page).
-2. **CSS**: open `styles.css`, find the `.media-grid` / `.media-video` rules that replaced the old section (search for `MEDIA GRID`), delete them, and paste the "CSS to restore" block below in their place.
-3. **JS**: open `main.js`:
+2. **CSS**: open `css/styles.css`, find the `.media-grid` / `.media-video` rules that replaced the old section (search for `MEDIA GRID`), delete them, and paste the "CSS to restore" block below in their place.
+3. **JS**: open `js/main.js`:
    - In the `document.addEventListener('DOMContentLoaded', ...)` block near the top, add back `initProjectModals();` (put it where `initPerformancesAutoArchive();` is called, anywhere in that list works).
    - Paste the "JS to restore" block below back in, in the same relative position (it sat between `initWorkDetail()`'s section and `initContactForm()`'s section).
-4. **i18n**: open `i18n.js`, replace the current `nav.projects` / `projects.title` / `projects.lead` values (both EN and ZH blocks) with the "i18n to restore" values below.
+4. **i18n**: open `js/i18n.js`, replace the current `nav.projects` / `projects.title` / `projects.lead` values (both EN and ZH blocks) with the "i18n to restore" values below.
 5. Delete this file and `projects.html.original-backup.html` once you've confirmed the restore worked, if you don't want them lingering.
 
 If instead you just want the *old cards back alongside* the video grid (not
@@ -303,7 +303,7 @@ ZH block:
 ## JS to restore
 
 Goes between the `initWorkDetail()` section and the `CONTACT FORM` section
-in `main.js`:
+in `js/main.js`:
 
 ```js
 /* ─────────────────────────────────────────────────────
