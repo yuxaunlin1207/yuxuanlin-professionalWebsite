@@ -289,7 +289,15 @@ function initWorkDetail() {
   document.getElementById('work-year').textContent = work.year || '—';
   document.getElementById('work-instrumentation').textContent = work.instrumentation || '—';
   document.getElementById('work-duration').textContent = work.duration || '—';
-  document.getElementById('work-premiere').textContent = work.premiere || '—';
+  // Premiere: a single string, or a list of strings (one per line)
+  const premiereEl = document.getElementById('work-premiere');
+  const premieres = [].concat(work.premiere || []).filter(Boolean);
+  premiereEl.textContent = '';
+  if (premieres.length === 0) premiereEl.textContent = '—';
+  premieres.forEach((line, i) => {
+    if (i > 0) premiereEl.appendChild(document.createElement('br'));
+    premiereEl.appendChild(document.createTextNode(line));
+  });
 
   // Program note
   const noteEl = document.getElementById('work-program-note-text');

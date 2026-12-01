@@ -6,6 +6,7 @@
  * Leave any field as "" or [] to show "—" or hide that section.
  *
  * premiere: free-form string, e.g. "March 2024 · Alice Tully Hall · Talea Ensemble"
+ *           For more than one premiere, use a list of strings — each shows on its own line.
  * duration: e.g. "~ 12′"
  * programNote: HTML string — wrap paragraphs in <p> tags.
  * video: YouTube embed URL (https://www.youtube.com/embed/ID), not the watch URL.
@@ -38,7 +39,10 @@ const WORKS_DATA = {
     year: '2026',
     instrumentation: 'percussion trio',
     duration: '12′',
-    premiere: 'June 2026 · Salisbury Congregational Church, Salisbury, VT',
+    premiere: [
+      'June 2026 · Salisbury Congregational Church, Salisbury, VT',
+      'November 2026 · Morse Recital Hall, The Juilliard School, New York, NY'
+    ],
     category: 'Small Ensemble',
     programNote: `
       <p>Time Stretch is a work in 2 movements written for unpitched percussion inspired by the algorithmic processes of
