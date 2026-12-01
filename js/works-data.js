@@ -357,7 +357,7 @@ const WORKS_DATA = {
     programNote: `<p>Work in progress.</p>`,
     video: 'https://www.youtube.com/embed/sG9Esxi3Yns',
     performances: [],
-    issuuEmbed: '',
+    issuuEmbed: 'https://e.issuu.com/embed.html?d=yuxuan_lin_echoes_of_the_streets&u=cosine_soundscapes',
     storeId: ''
   },
 
