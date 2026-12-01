@@ -1335,8 +1335,8 @@ p { margin: 0 0 1rem; }
   margin-bottom: 1rem;
 }
 
-/* "Project Documentation" button at the bottom of the modal */
-.modal .modal-doc { margin-top: 2rem; }
+/* "Project Documentation" button, directly under the modal title */
+.modal .modal-doc { margin: 1rem 0 1.5rem; }
 
 /* README block: dark terminal-style text panel */
 .modal .readme {

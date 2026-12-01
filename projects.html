@@ -276,11 +276,11 @@ Work in progress">
        .modal-close  — "Close ×" button
        .modal-tag    — filled by JavaScript from data-kind
        <h2>          — filled by JavaScript from data-title
+       .modal-doc    — link filled by JavaScript from data-doc
        .modal-desc   — filled by JavaScript from data-description
        .demo         — filled by JavaScript from data-demo
        .modal-score  — filled by JavaScript from data-issuu
        .readme       — filled by JavaScript from data-readme
-       .modal-doc    — link filled by JavaScript from data-doc
      ══════════════════════════════════════════════════════════ -->
 <div id="project-modal" class="modal" role="dialog" aria-modal="true">
   <div class="modal-inner">
@@ -291,6 +291,14 @@ Work in progress">
     <!-- These elements are empty; JavaScript fills them when a card is clicked -->
     <div class="modal-tag"></div>
     <h2></h2>
+
+    <!-- Project documentation link — filled by JavaScript from data-doc.
+         Hidden when the card has no data-doc. Opens in a new tab.
+         Sits directly under the title. -->
+    <div class="modal-doc" style="display:none;">
+      <a class="btn" href="#" target="_blank" rel="noopener"><span data-i18n="projects.doc">Project Documentation</span> <span class="arrow">→</span></a>
+    </div>
+
     <p class="modal-desc" style="font-size:1.15rem; line-height:1.6; color:var(--ink-soft);"></p>
 
     <!-- Demo embed area -->
@@ -305,12 +313,6 @@ Work in progress">
 
     <!-- README / documentation panel (dark terminal style) -->
     <div class="readme"></div>
-
-    <!-- Project documentation link — filled by JavaScript from data-doc.
-         Hidden when the card has no data-doc. Opens in a new tab. -->
-    <div class="modal-doc" style="display:none;">
-      <a class="btn" href="#" target="_blank" rel="noopener"><span data-i18n="projects.doc">Project Documentation</span> <span class="arrow">→</span></a>
-    </div>
 
   </div>
 </div>
