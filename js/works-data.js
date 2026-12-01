@@ -348,7 +348,7 @@ const WORKS_DATA = {
   },
 
   'echoes-of-the-streets': {
-    title: 'Echoes of The Streets',
+    title: 'Echoes of the Streets',
     year: '2024',
     instrumentation: 'cello solo and electronics',
     duration: '',
