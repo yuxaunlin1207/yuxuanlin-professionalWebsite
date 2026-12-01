@@ -1162,7 +1162,7 @@ p { margin: 0 0 1rem; }
   margin-top: 2rem;
 }
 
-/* Default card: spans 6 of 12 columns (half-width) */
+/* Every card spans 6 of 12 columns (half-width), two per row */
 .project-card {
   grid-column: span 6;
   background: var(--paper-warm);
@@ -1176,8 +1176,6 @@ p { margin: 0 0 1rem; }
   position: relative;
   overflow: hidden; /* Clip the arrow that peeks from the corner */
 }
-/* Every 3rd card spans full width — creates visual rhythm */
-.project-card:nth-child(3n) { grid-column: span 12; }
 .project-card:hover {
   transform: translateY(-4px); /* Lift on hover */
   background: var(--paper);
@@ -1245,7 +1243,6 @@ p { margin: 0 0 1rem; }
 /* All cards go full-width on small screens */
 @media (max-width: 880px) {
   .project-card { grid-column: span 12 !important; }
-  /* !important overrides the nth-child rule above */
 }
 
 /* ── PROJECT MODAL ── */
