@@ -47,7 +47,7 @@ const TRANSLATIONS = {
     // Projects
     'projects.title':   'Projects',
     'projects.doc':     'Project Documentation',
-    'projects.lead':    'Long-form projects, software instruments, and ongoing experiments — somewhere between a composition and a piece of code. Click any tile to open a demo and read the documentation.',
+    'projects.lead':    'Long-form projects, playable software instruments, and open experiments. Select a tile to try the demo and read how it works.',
 
     // Photos
     'photos.title':     'Photos',
@@ -168,7 +168,7 @@ const TRANSLATIONS = {
     // Projects
     'projects.title':   '项目',
     'projects.doc':     '项目文档',
-    'projects.lead':    '长期项目、软件乐器与持续进行中的实验——介于作品与代码之间。点击任意卡片查看演示与文档。',
+    'projects.lead':    '长期项目、可演奏的软件乐器与开放式实验。选择任意卡片，试玩演示并了解其原理。',
 
     // Photos
     'photos.title':     '照片',

@@ -548,6 +548,14 @@ p { margin: 0 0 1rem; }
   align-items: end; /* Align to the bottom of the grid cells */
 }
 .page-intro .lead { margin: 0; max-width: 48ch; }
+/* Projects page intro: upright (not italic) and a little larger */
+.page-intro .projects-lead {
+  font-style: normal;
+  font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+}
+html[lang="zh-CN"] .page-intro .projects-lead {
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+}
 
 /* Stack columns vertically on narrow screens */
 @media (max-width: 780px) {
