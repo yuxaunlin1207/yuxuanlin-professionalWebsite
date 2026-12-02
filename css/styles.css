@@ -540,7 +540,7 @@ p { margin: 0 0 1rem; }
    right column = lead paragraph.
 ============================================================ */
 .page-intro {
-  padding: clamp(2.4rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 3vw, 2.25rem) 0 clamp(2rem, 4vw, 3rem);
   border-bottom: 1px solid var(--rule);
   display: grid;
   grid-template-columns: 1fr 1.4fr; /* Left column slightly narrower */
@@ -548,6 +548,13 @@ p { margin: 0 0 1rem; }
   align-items: end; /* Align to the bottom of the grid cells */
 }
 .page-intro .lead { margin: 0; max-width: 48ch; }
+/* Page titles (Projects, Works, Bio…): large, bolder, pinned top-left */
+.page-intro h1.page-title {
+  font-size: clamp(3rem, 9.5vw, 7.5rem);
+  font-weight: 400;
+  line-height: 0.9;
+  align-self: start;
+}
 /* Projects page intro: upright (not italic) and a little larger */
 .page-intro .projects-lead {
   font-style: normal;
@@ -1814,7 +1821,7 @@ html[lang="zh-CN"] .lead {
    must come after the base rules above to actually take effect.
 ============================================================ */
 @media (max-width: 600px) {
-  .page-intro          { padding: clamp(2.4rem, 6vw, 5rem) var(--gutter) clamp(2rem, 4vw, 3rem); }
+  .page-intro          { padding: clamp(1.25rem, 3vw, 2.25rem) var(--gutter) clamp(2rem, 4vw, 3rem); }
   .perf-section         { padding: clamp(2rem, 5vw, 4rem) var(--gutter); }
   .work-basic-info      { padding: 3rem var(--gutter) 1.5rem; }
   .work-performances    { padding: 3rem var(--gutter); }
