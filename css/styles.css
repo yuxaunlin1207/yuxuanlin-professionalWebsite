@@ -550,7 +550,7 @@ p { margin: 0 0 1rem; }
 .page-intro .lead { margin: 0; max-width: 48ch; }
 /* Page titles (Projects, Works, Bio…): large, bolder, pinned top-left */
 .page-intro h1.page-title {
-  font-size: clamp(3rem, 9.5vw, 7.5rem);
+  font-size: clamp(2.8rem, 8vw, 6.25rem);
   font-weight: 400;
   line-height: 0.9;
 }
